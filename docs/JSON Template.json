@@ -1,0 +1,99 @@
+{
+  "items": [
+    {
+      "id": "archive-001",
+      "category": "Archive",
+      "title": "1984",
+      "status": "دیده نشده",
+      "context": "کتاب کلاسیک دیستوپیا",
+      "metadata": {
+        "year": 1949,
+        "author": "جورج اورول",
+        "type": "کتاب"
+      },
+      "tags": ["رمان", "سیاسی", "کلاسیک"]
+    },
+    {
+      "id": "archive-002",
+      "category": "Archive",
+      "title": "Inception",
+      "status": "دیده شده",
+      "context": "فیلم علمی-تخیلی و معمایی",
+      "metadata": {
+        "year": 2010,
+        "director": "کریستوفر نولان",
+        "type": "فیلم"
+      },
+      "tags": ["فیلم", "سای-فای", "اکشن"]
+    },
+    {
+      "id": "archive-003",
+      "category": "Archive",
+      "title": "Hamilton",
+      "status": "دیده نشده",
+      "context": "نمایش موزیکال تاریخی",
+      "metadata": {
+        "year": 2015,
+        "director": "Thomas Kail",
+        "type": "تئاتر"
+      },
+      "tags": ["تئاتر", "موزیکال", "تاریخی"]
+    },
+
+    {
+      "id": "learn-001",
+      "category": "Learn",
+      "title": "یادگیری CSS Grid",
+      "status": "در حال انجام",
+      "context": "تمرین چیدمان شبکه‌ای صفحات وب برای پروژه‌های شخصی",
+      "metadata": {},
+      "tags": ["CSS", "Frontend", "Responsive"]
+    },
+    {
+      "id": "learn-002",
+      "category": "Learn",
+      "title": "آشنایی با APIهای هوش مصنوعی",
+      "status": "ندیده شده",
+      "context": "مطالعه مستندات و مثال‌های ساده برای استفاده در پروژه‌ها",
+      "metadata": {},
+      "tags": ["AI", "API", "Python"]
+    },
+    {
+      "id": "learn-003",
+      "category": "Learn",
+      "title": "Git و GitHub برای مدیریت پروژه",
+      "status": "تمام شده",
+      "context": "تمرین commit و push و branch در پروژه‌های کوچک",
+      "metadata": {},
+      "tags": ["Git", "Version Control", "Collaboration"]
+    },
+
+    {
+      "id": "project-001",
+      "category": "Projects",
+      "title": "AZ Arch Tool Integration",
+      "status": "در حال انجام",
+      "context": "ادغام ابزار مدیریت آیتم‌ها به اکوسیستم AZ Arch",
+      "metadata": {},
+      "tags": ["Integration", "Tool", "AZ Arch"]
+    },
+    {
+      "id": "project-002",
+      "category": "Projects",
+      "title": "ساخت وب اپ آفلاین",
+      "status": "در حال انجام",
+      "context": "طراحی و توسعه Web App آفلاین برای مدیریت آیتم‌ها",
+      "metadata": {},
+      "tags": ["Frontend", "Offline-first", "Web App"]
+    },
+    {
+      "id": "project-003",
+      "category": "Projects",
+      "title": "نمونه مدل JSON",
+      "status": "تمام شده",
+      "context": "ایجاد نمونه فایل JSON برای تست و آموزش نحوه اضافه کردن آیتم‌ها",
+      "metadata": {},
+      "tags": ["JSON", "Example", "Data Model"]
+    }
+  ]
+}
