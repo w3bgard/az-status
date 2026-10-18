@@ -1,0 +1,80 @@
+/* Tablet and mobile adjustments */
+
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 12px;
+    --card-height: 128px;
+  }
+
+  .header-inner {
+    min-height: 52px;
+  }
+
+  /* Title on the left, switches on the right, so they never overlap */
+  .header-inner {
+    justify-content: space-between;
+  }
+
+  .header-switches {
+    position: static;
+  }
+
+  .site-title {
+    font-size: 18px;
+  }
+
+  .switch-btn {
+    font-size: 11px;
+  }
+
+  .switch-btn span {
+    min-width: 32px;
+    padding: 4px 8px;
+  }
+
+  .header-switches {
+    gap: 6px;
+  }
+
+  .page-content {
+    padding: var(--space-4) max(var(--page-padding), env(safe-area-inset-right)) 32px
+      max(var(--page-padding), env(safe-area-inset-left));
+  }
+
+  /* One scrollable row per filter group */
+  .filter-nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: calc(var(--page-padding) * -1);
+    padding-inline: var(--page-padding);
+  }
+
+  .filter-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    min-height: 36px;
+    width: 92px;
+    scroll-snap-align: start;
+  }
+
+  .card {
+    border-radius: 14px;
+  }
+
+  .card-note {
+    font-size: 12.5px;
+  }
+
+  .site-footer {
+    padding: var(--space-4) var(--space-3);
+    margin-top: 16px;
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+}

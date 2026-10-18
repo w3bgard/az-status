@@ -1,0 +1,77 @@
+/* Site header: title and language/theme switches */
+
+/* The header is always LTR so its items keep the same position in both
+   languages. Text inside buttons still shows correctly in Persian. */
+.site-header {
+  direction: ltr;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 max(var(--page-padding), env(safe-area-inset-right)) 0
+    max(var(--page-padding), env(safe-area-inset-left));
+  padding-top: env(safe-area-inset-top);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--content-width);
+  min-height: 56px;
+  margin: 0 auto;
+}
+
+.site-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-strong);
+  line-height: 1.2;
+}
+
+/* Switches always sit on the right */
+.header-switches {
+  position: absolute;
+  right: 0;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.switch-btn {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Two-option switch: the active half is filled */
+.switch-btn span {
+  min-width: 42px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.switch-btn span.active {
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.switch-btn:hover span:not(.active) {
+  color: var(--color-text-strong);
+}
+
+.switch-btn:focus-visible,
+.filter-btn:focus-visible,
+.card:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}

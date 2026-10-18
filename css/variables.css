@@ -1,0 +1,117 @@
+/* All design tokens in one place.
+   1. Theme-independent: font, spacing, radius, layout sizes, blur.
+   2. Colors, in two themes (light and dark). The theme is set by the
+      data-theme attribute on <html> (see js/ui.js). */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('../assets/fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-main: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-image: 10px;
+
+  --content-width: 1100px;
+  --header-height: 60px;
+  --page-padding: 24px;
+  --card-height: 136px;
+
+  --blur: 14px;
+}
+
+/* ===== Colors ===== */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-glass: rgba(255, 255, 255, 0.62);
+  --color-glass-border: rgba(255, 255, 255, 0.7);
+  --color-header-bg: rgba(255, 255, 255, 0.6);
+  --glow-1: rgba(99, 102, 241, 0.20);
+  --glow-2: rgba(236, 72, 153, 0.14);
+  --glow-3: rgba(14, 165, 233, 0.16);
+  --shadow-card: 0 4px 24px rgba(30, 41, 59, 0.07);
+  --shadow-card-hover: 0 10px 32px rgba(30, 41, 59, 0.13);
+  --color-surface-hover: #f0f0f0;
+  --color-text: #333333;
+  --color-text-strong: #1a1a1a;
+  --color-text-muted: #666666;
+  --color-text-faint: #999999;
+  --color-border: #e0e0e0;
+  --color-border-strong: #b3b3b3;
+
+  --color-button-hover: #e7e7e7;
+  --color-accent: #272727;
+  --color-accent-text: #ffffff;
+  --color-link: #007bff;
+  --color-link-hover: #0056b3;
+  --color-error: #c0392b;
+  --color-placeholder-bg: #e7e7e7;
+
+  --status-not-started-bg: #eeeeee;
+  --status-not-started-fg: #555555;
+  --status-in-progress-bg: #fcf9e5;
+  --status-in-progress-fg: #856404;
+  --status-completed-bg: #e6f1ec;
+  --status-completed-fg: #0f5132;
+  --status-paused-bg: #e8f0fa;
+  --status-paused-fg: #1d4f91;
+  --status-abandoned-bg: #f8eeee;
+  --status-abandoned-fg: #b02a2a;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #121212;
+  --color-surface: #1c1c1e;
+  --color-glass: rgba(34, 34, 40, 0.55);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --color-header-bg: rgba(18, 18, 22, 0.6);
+  --glow-1: rgba(99, 102, 241, 0.28);
+  --glow-2: rgba(236, 72, 153, 0.16);
+  --glow-3: rgba(14, 165, 233, 0.18);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 10px 32px rgba(0, 0, 0, 0.55);
+  --color-surface-hover: #26262a;
+  --color-text: #d8d8d8;
+  --color-text-strong: #f2f2f2;
+  --color-text-muted: #a0a0a0;
+  --color-text-faint: #7c7c7c;
+  --color-border: #2e2e32;
+  --color-border-strong: #55555c;
+
+  --color-button-hover: #2c2c30;
+  --color-accent: #eeeeee;
+  --color-accent-text: #121212;
+  --color-link: #5aa9ff;
+  --color-link-hover: #8cc2ff;
+  --color-error: #ff7b6b;
+  --color-placeholder-bg: #2c2c30;
+
+  --status-not-started-bg: #2c2c30;
+  --status-not-started-fg: #b5b5b5;
+  --status-in-progress-bg: #3a3317;
+  --status-in-progress-fg: #f0d36b;
+  --status-completed-bg: #173326;
+  --status-completed-fg: #7fd6a6;
+  --status-paused-bg: #172a40;
+  --status-paused-fg: #8fbcf0;
+  --status-abandoned-bg: #3d1e1e;
+  --status-abandoned-fg: #f09a9a;
+}
