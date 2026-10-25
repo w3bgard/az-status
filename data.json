@@ -395,6 +395,18 @@
       "note_fa": "آلن دو باتن دیدگاه‌های فلسفی درباره‌ی هدف زندگی را بررسی می‌کند.",
       "image": "assets/images/book/meaning-of-life.jpg",
       "created_at": "2026-03-25"
+    },
+    {
+      "id": "lib-035",
+      "title": "Prisoners of Geography",
+      "title_fa": "جبر جغرافیا",
+      "type": "book",
+      "status": "paused",
+      "url": "https://idebook.ir/product/p-77332",
+      "note": "Tim Marshall explores how geography shapes global politics and the decisions of nations.",
+      "note_fa": "تیم مارشال بررسی می‌کند که جغرافیا چگونه سیاست جهانی و تصمیم‌های کشورها را شکل می‌دهد.",
+      "image": "assets/images/book/prisoners-of-geography.jpg",
+      "created_at": "2026-03-25"
     }
   ],
   "events": [
@@ -661,6 +673,23 @@
       "at": "2026-03-25",
       "to": "completed",
       "by": "migration"
+    },
+    {
+      "id": "ev-034",
+      "item_id": "lib-035",
+      "type": "created",
+      "at": "2026-03-25",
+      "to": "in_progress",
+      "by": "hermes"
+    },
+    {
+      "id": "ev-035",
+      "item_id": "lib-035",
+      "type": "status_changed",
+      "at": "2026-10-25",
+      "from": "in_progress",
+      "to": "paused",
+      "by": "hermes"
     }
   ]
 }
