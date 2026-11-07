@@ -2,11 +2,34 @@
 
 /* Always LTR so button positions never change with the language */
 .toolbar {
+  position: sticky;
+  top: var(--header-height, 57px);
+  z-index: 50;
+  padding-block: var(--space-3);
+  background-color: var(--color-bg);
+  transform: translateY(0);
+  transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
   direction: ltr;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   margin-bottom: var(--space-4);
+}
+
+.toolbar--hidden {
+  transform: translateY(calc(-100% - 1px));
+  pointer-events: none;
+}
+
+.toolbar:has(:focus-visible) {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolbar {
+    transition: none;
+  }
 }
 
 .filter-nav {
