@@ -17,11 +17,29 @@ export function initToolbar() {
   let frame = 0;
   const reveal = () => toolbar.classList.remove('toolbar--hidden');
 
+  // Native selects match :focus-visible even after touch. Track input modality
+  // explicitly so using a picker cannot accidentally pin the toolbar open.
+  let keyboardInput = false;
+  const syncKeyboardFocus = () => {
+    toolbar.classList.toggle('toolbar--keyboard-focus',
+      keyboardInput && toolbar.contains(document.activeElement));
+  };
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab') {
+      keyboardInput = true;
+      syncKeyboardFocus();
+    }
+  });
+  document.addEventListener('pointerdown', () => {
+    keyboardInput = false;
+    syncKeyboardFocus();
+  }, { passive: true });
+
   window.addEventListener('scroll', () => {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       const currentY = scrollY();
-      if (currentY <= 0 || currentY < previousY || toolbar.querySelector(':focus-visible')) {
+      if (currentY <= 0 || currentY < previousY || toolbar.classList.contains('toolbar--keyboard-focus')) {
         reveal();
       } else if (currentY > previousY) {
         toolbar.classList.add('toolbar--hidden');
@@ -32,7 +50,11 @@ export function initToolbar() {
   }, { passive: true });
 
   // Offscreen filters remain reachable with Tab; reveal before focus is painted.
-  toolbar.addEventListener('focusin', reveal);
+  toolbar.addEventListener('focusin', () => {
+    syncKeyboardFocus();
+    reveal();
+  });
+  toolbar.addEventListener('focusout', () => queueMicrotask(syncKeyboardFocus));
   window.addEventListener('pageshow', () => {
     previousY = scrollY();
     reveal();

@@ -41,27 +41,55 @@
       max(var(--page-padding), env(safe-area-inset-left));
   }
 
-  /* One scrollable row per filter group */
-  .filter-nav {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    margin-inline: calc(var(--page-padding) * -1);
-    padding-inline: var(--page-padding);
+  /* Mobile uses native pickers: every option is reachable without horizontal scrolling. */
+  .toolbar {
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+    margin-bottom: var(--space-2);
   }
 
-  .filter-nav::-webkit-scrollbar {
+  .filter-nav {
     display: none;
   }
 
-  .filter-btn {
-    flex-shrink: 0;
-    min-height: 36px;
-    width: 92px;
-    scroll-snap-align: start;
+  .mobile-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .mobile-filters select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    /* Prevent iOS from zooming the page when a picker receives focus. */
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  html[dir='rtl'] .mobile-filters select {
+    direction: rtl;
+  }
+
+  .mobile-filters select.is-filtered {
+    border-color: var(--color-border-strong);
+    color: var(--color-text-strong);
+    font-weight: 600;
+  }
+
+  .mobile-filters select:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  .toolbar .result-count {
+    color: var(--color-text-muted);
   }
 
   .card {

@@ -21,7 +21,7 @@
   pointer-events: none;
 }
 
-.toolbar:has(:focus-visible) {
+.toolbar--keyboard-focus {
   transform: translateY(0);
   pointer-events: auto;
 }
@@ -37,6 +37,10 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2);
+}
+
+.mobile-filters {
+  display: none;
 }
 
 .filter-btn {

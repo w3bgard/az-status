@@ -30,7 +30,8 @@ export async function runToolbarTests() {
     'Hiding/revealing must not shift cards');
   results.push('down hides; first upward pixel reveals; header offset; no layout shift');
   await scrollToY(750);
-  const firstButton = toolbar().querySelector('button');
+  const firstButton = [...toolbar().querySelectorAll('button, select')]
+    .find(control => control.getClientRects().length);
   firstButton.focus({ preventScroll: true });
   await wait();
   assert(visible(), 'Keyboard focus must reveal the toolbar');

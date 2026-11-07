@@ -101,6 +101,8 @@ function applyLang() {
   document.getElementById('theme-toggle').title = t.switchTheme;
   document.getElementById('type-filter').setAttribute('aria-label', t.typeNav);
   document.getElementById('status-filter').setAttribute('aria-label', t.statusNav);
+  document.getElementById('mobile-type-filter').setAttribute('aria-label', t.typeNav);
+  document.getElementById('mobile-status-filter').setAttribute('aria-label', t.statusNav);
 
   buildFilters();
   render();
@@ -122,6 +124,8 @@ function attachListeners() {
 
   onFilterClick('type-filter', (v) => (typeFilter = v));
   onFilterClick('status-filter', (v) => (statusFilter = v));
+  onFilterChange('mobile-type-filter', (v) => (typeFilter = v));
+  onFilterChange('mobile-status-filter', (v) => (statusFilter = v));
 
   const list = document.getElementById('item-list');
   list.addEventListener('click', onRowActivate);
@@ -141,6 +145,14 @@ function onFilterClick(navId, setValue) {
 }
 
 // --- Filters ---
+function onFilterChange(selectId, setValue) {
+  document.getElementById(selectId).addEventListener('change', (event) => {
+    setValue(event.target.value);
+    buildFilters();
+    render();
+  });
+}
+
 function buildFilters() {
   // Types come from the data itself, so a new type appears automatically
   const types = [...new Set(allItems.map((i) => i.type).filter(Boolean))];
@@ -150,6 +162,21 @@ function buildFilters() {
   fillNav('status-filter', ['all', ...STATUSES], statusFilter, (v) =>
     v === 'all' ? TEXT[lang].all : genericStatusLabel(v, lang)
   );
+  fillSelect('mobile-type-filter', ['all', ...types], typeFilter, (v) =>
+    v === 'all' ? TEXT[lang].allTypes : typeLabel(v, lang)
+  );
+  fillSelect('mobile-status-filter', ['all', ...STATUSES], statusFilter, (v) =>
+    v === 'all' ? TEXT[lang].allStatuses : genericStatusLabel(v, lang)
+  );
+}
+
+function fillSelect(selectId, values, selected, labelOf) {
+  const select = document.getElementById(selectId);
+  select.innerHTML = values.map(v =>
+    `<option value="${esc(v)}">${esc(labelOf(v))}</option>`
+  ).join('');
+  select.value = selected;
+  select.classList.toggle('is-filtered', selected !== 'all');
 }
 
 function fillNav(navId, values, selected, labelOf) {
