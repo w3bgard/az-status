@@ -29,7 +29,7 @@ In short: "What's the status?" (از وضعیت چی خبر؟)
 1. **Status first.** Status matters more than details; details show only on demand.
 2. **One domain, many types.** A single list of items; each has a `type`. One status set for all.
 3. **Offline-first.** Local data in one `data.json`; no CDN, external font or image; no accounts, sync or cloud.
-4. **AI-ready, not AI-dependent.** The tool works fully without AI. Agents (Hermes, Cursor) may edit the data following `AGENTS.md`.
+4. **AI-ready, not AI-dependent.** The tool works fully without AI. Agents (Hermes, Cursor) may edit the data following `CLAUDE.md`.
 5. **Explainable choices.** Every decision should be easy to explain; documentation is as much as needed, no more.
 
 ## UI

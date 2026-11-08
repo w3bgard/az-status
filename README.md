@@ -50,12 +50,12 @@ css/              variables (tokens + light/dark colors), base, header, toolbar,
 js/               main.js (start), ui.js (DOM), labels.js (texts, dates)
 assets/           fonts/ (Vazirmatn, local), images/<type>/
 docs/             PROJECT.md, DATA.md, az-status.md
-AGENTS.md         rules for agents editing data.json
+CLAUDE.md         rules for agents editing data.json
 ```
 
 ## Docs
 
-- [`AGENTS.md`](AGENTS.md): rules and checklist for editing data
+- [`CLAUDE.md`](CLAUDE.md): rules and checklist for editing data
 - [`docs/DATA.md`](docs/DATA.md): items, statuses, events
 - [`docs/PROJECT.md`](docs/PROJECT.md): background, philosophy, code layout
 - [`docs/az-status.md`](docs/az-status.md): personal context (AZ Context)

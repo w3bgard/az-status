@@ -1,7 +1,7 @@
 # Data Model
 
 Single source of truth for the structure of `data.json`: items, statuses and events.
-Editing rules for agents live in `../AGENTS.md`.
+Editing rules for agents live in `../CLAUDE.md`.
 
 ## File layout
 
@@ -118,7 +118,7 @@ Notes:
 
 ## Golden rule
 
-Every add, status change or delete must update `items` **and** append an event, together. Changing only one makes the statistics (derived from events) silently wrong. The consistency checklist is in `../AGENTS.md`.
+Every add, status change or delete must update `items` **and** append an event, together. Changing only one makes the statistics (derived from events) silently wrong. The consistency checklist is in `../CLAUDE.md`.
 
 ## Dates in the UI
 
