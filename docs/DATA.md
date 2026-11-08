@@ -23,15 +23,27 @@ The structure is flat and simple on purpose, so each section can later become a 
 | `id` | Unique, e.g. `lib-001`. Never reused (a missing `lib-015` is fine). |
 | `title` | English title of the work. |
 | `title_fa` | Persian title of the work. |
-| `type` | `book`, `movie`, `series`, `documentary`, `podcast`, ... |
+| `type` | `book`, `movie`, `series`, `documentary`, `podcast`, `theatre`, ... |
 | `status` | One of the five statuses below. |
 | `url` | Optional, may be empty. |
 | `note` | Optional, may be empty. |
 | `note_fa` | Optional Persian note, shown when the UI is Persian. Falls back to `note` if empty. |
 | `image` | `assets/images/<type>/<english-name>.jpg`. The file may not exist yet; the UI shows a neutral box with the first letter. |
 | `created_at` | Gregorian date, `YYYY-MM-DD`. |
+| `director` | Optional theatre metadata: director's name, preserved as supplied; `""` if unknown. |
+| `venue` | Optional theatre metadata: performance venue, preserved as supplied; `""` if unknown. |
+| `performance_year_jalali` | Optional theatre metadata: integer Solar Hijri production/performance year; `null` if unknown. It is **not** a viewing year or a Gregorian date. |
 
 There is no `updated_at`: the last change is derived from events.
+
+### Theatre productions
+
+- A theatre item represents a particular production. The same title can have separate items for different years/venues.
+- Attended productions use `completed` (دیده‌شده / Watched), sharing the existing watch status labels.
+- Theatre cards do not expand on click. Their note line is replaced by production metadata in **year - venue - director** order, with translated labels and unknown fields omitted. The text can wrap on narrow screens so metadata remains readable without opening a panel. Other item types retain their existing expansion behavior.
+- The performance year remains Solar Hijri in both UI languages; the English label explicitly says `(SH)`. Only its digit shapes change with the UI language.
+- `created_at` and the `created` event's `at` record the import/addition date, not an invented attendance date. Theatre cards label this as Date added / تاریخ ثبت.
+- Untranslated names are not fabricated: `title` may be empty and the Persian `title_fa` is then used in both UI languages. Director and venue names retain their source spelling. No metadata row is shown for unknown values.
 
 ### Names and language
 
@@ -110,4 +122,4 @@ Every add, status change or delete must update `items` **and** append an event, 
 
 ## Dates in the UI
 
-Data always stores Gregorian dates. In Persian the UI shows the Jalali (Shamsi) date, converted in the browser with `Intl` (no library, works offline). In English the ISO date is shown as is.
+Full dates (`created_at`, event `at`) are always stored as Gregorian dates. In Persian the UI shows the Jalali (Shamsi) date, converted in the browser with `Intl` (no library, works offline). In English the ISO date is shown as is. The separate `performance_year_jalali` field is already a Solar Hijri year and must not be passed through the full-date conversion.

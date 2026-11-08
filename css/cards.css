@@ -167,6 +167,25 @@
   color: var(--color-text-faint);
 }
 
+.card--theatre {
+  height: auto;
+  min-height: var(--card-height);
+  cursor: default;
+}
+
+.card--theatre .card-cover,
+.card--theatre .image-placeholder {
+  height: calc(var(--card-height) - 2 * var(--space-3));
+  align-self: flex-start;
+}
+
+/* Keep all metadata readable on narrow screens without a click-to-expand step. */
+.card--theatre .card-note {
+  display: block;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
 .card-link {
   color: var(--color-link);
   font-weight: 600;

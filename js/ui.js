@@ -7,6 +7,7 @@ import {
   typeLabel,
   statusLabel,
   genericStatusLabel,
+  externalLinkLabel,
   formatDate
 } from './labels.js';
 
@@ -207,21 +208,22 @@ function render() {
 
 function createCard(item) {
   const t = TEXT[lang];
-  const expanded = expandedItems.has(item.id);
+  const isTheatre = item.type === 'theatre';
+  const expanded = !isTheatre && expandedItems.has(item.id);
   const [mainRaw, otherRaw] = titlePair(item);
   const title = esc(mainRaw || t.untitled);
   const subtitle = mainRaw && otherRaw && otherRaw !== mainRaw ? esc(otherRaw) : '';
-  const note = localized(item, 'note') ? esc(localized(item, 'note')) : t.noDescription;
+  const note = esc(isTheatre ? theatreSummary(item) : localized(item, 'note') || t.noDescription);
   const statusClass = 'status-' + String(item.status || '').replace(/_/g, '-');
 
   // url may be empty
   const link = item.url
-    ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="card-link">${t.openLink}</a>`
+    ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="card-link">${esc(externalLinkLabel(item.url, lang))}</a>`
     : '';
 
   return `
-    <article class="card ${expanded ? 'expanded' : ''}${subtitle ? ' has-subtitle' : ''}"
-      data-id="${esc(item.id)}" tabindex="0" role="button" aria-expanded="${expanded}">
+    <article class="card ${isTheatre ? 'card--theatre' : ''} ${expanded ? 'expanded' : ''}${subtitle ? ' has-subtitle' : ''}"
+      data-id="${esc(item.id)}"${isTheatre ? '' : ` tabindex="0" role="button" aria-expanded="${expanded}"`}>
       ${coverHTML(item)}
       <div class="card-body">
         <div class="card-top">
@@ -231,12 +233,26 @@ function createCard(item) {
         <h2 class="card-title">${title}</h2>
         ${subtitle ? `<p class="card-subtitle">${subtitle}</p>` : ''}
         <p class="card-note" dir="auto">${note}</p>
+
         <div class="card-foot">
-          <span>${esc(formatDate(item.created_at, lang))}</span>
+          <span title="${esc(t.addedOn)}">${item.type === 'theatre' ? `${esc(t.addedOn)}: ` : ''}${esc(formatDate(item.created_at, lang))}</span>
           ${link}
         </div>
       </div>
     </article>`;
+}
+
+// Production metadata replaces the note, in year - venue - director order.
+function theatreSummary(item) {
+  const t = TEXT[lang];
+  const year = Number.isInteger(item.performance_year_jalali)
+    ? item.performance_year_jalali.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US', { useGrouping: false })
+    : '';
+  return [
+    year ? `${t.performanceYear} ${year}` : '',
+    item.venue ? `${t.venue} ${item.venue}` : '',
+    item.director ? `${t.director} ${item.director}` : ''
+  ].filter(Boolean).join(' - ');
 }
 
 // If the image is missing or fails to load, show a neutral box with the first letter
@@ -250,7 +266,7 @@ function coverHTML(item) {
 
 function onRowActivate(event) {
   if (event.target.closest('a')) return; // clicking a link should not toggle the row
-  const row = event.target.closest('.card');
+  const row = event.target.closest('.card[role="button"]');
   if (!row) return;
   event.preventDefault();
   const id = row.dataset.id;

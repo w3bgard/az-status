@@ -21,7 +21,12 @@ export const TEXT = {
     noDescription: 'بدون توضیح',
     untitled: 'بدون عنوان',
     openLink: 'باز کردن لینک',
+    openTiwall: 'مشاهده در تیوال',
     unknown: 'نامشخص',
+    director: 'کارگردان',
+    venue: 'سالن',
+    performanceYear: 'سال',
+    addedOn: 'تاریخ ثبت',
     switchLangTitle: 'تغییر زبان به انگلیسی',
     switchTheme: 'تغییر تم'
   },
@@ -40,7 +45,12 @@ export const TEXT = {
     noDescription: 'No description',
     untitled: 'Untitled',
     openLink: 'Open link',
+    openTiwall: 'View on Tiwall',
     unknown: 'Unknown',
+    director: 'Director',
+    venue: 'Venue',
+    performanceYear: 'Year (SH)',
+    addedOn: 'Date added',
     switchLangTitle: 'Switch language to Persian',
     switchTheme: 'Toggle theme'
   }
@@ -48,8 +58,8 @@ export const TEXT = {
 
 // --- Type labels ---
 const TYPE_LABELS = {
-  fa: { book: 'کتاب', movie: 'فیلم', series: 'سریال', documentary: 'مستند', podcast: 'پادکست' },
-  en: { book: 'Book', movie: 'Movie', series: 'Series', documentary: 'Documentary', podcast: 'Podcast' }
+  fa: { book: 'کتاب', movie: 'فیلم', series: 'سریال', documentary: 'مستند', podcast: 'پادکست', theatre: 'تئاتر' },
+  en: { book: 'Book', movie: 'Movie', series: 'Series', documentary: 'Documentary', podcast: 'Podcast', theatre: 'Theatre' }
 };
 
 export const TYPE_ICONS = {
@@ -57,7 +67,8 @@ export const TYPE_ICONS = {
   movie: '🎬',
   series: '📺',
   documentary: '📽️',
-  podcast: '🎧'
+  podcast: '🎧',
+  theatre: '🎭'
 };
 
 // --- Status labels: depend on language and type group (book / podcast / watch) ---
@@ -78,6 +89,16 @@ const STATUS_LABELS = {
 
 export function typeLabel(type, lang) {
   return TYPE_LABELS[lang][type] || type || TEXT[lang].unknown;
+}
+
+export function externalLinkLabel(url, lang) {
+  try {
+    const host = new URL(url).hostname;
+    if (host === 'tiwall.com' || host === 'www.tiwall.com') return TEXT[lang].openTiwall;
+  } catch {
+    // Unknown or missing URLs keep the generic label.
+  }
+  return TEXT[lang].openLink;
 }
 
 export function statusLabel(status, type, lang) {
